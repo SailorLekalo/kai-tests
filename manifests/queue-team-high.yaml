@@ -1,0 +1,20 @@
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: team-high
+spec:
+  parentQueue: department
+  priority: 200
+  resources:
+    cpu:
+      limit: 4000
+      overQuotaWeight: 1
+      quota: 4000
+    gpu:
+      limit: -1
+      overQuotaWeight: 1
+      quota: 0
+    memory:
+      limit: -1
+      overQuotaWeight: 1
+      quota: -1

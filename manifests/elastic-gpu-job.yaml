@@ -1,0 +1,31 @@
+apiVersion: run.ai/v1
+kind: RunaiJob
+metadata:
+  name: elastic-gpu-job
+  namespace: gpu-ns
+spec:
+  queue: gpu-elastic
+
+  elastic:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 4
+
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: worker
+        image: nvidia/cuda:12.2.0-runtime-ubuntu22.04
+        command: ["bash", "-c"]
+        args:
+          - |
+            echo "START $(hostname)"
+            nvidia-smi
+            sleep 3600
+        resources:
+          requests:
+            nvidia.com/gpu: 1
+            cpu: "500m"
+          limits:
+            nvidia.com/gpu: 1

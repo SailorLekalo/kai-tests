@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  labels:
+    kai.scheduler/queue: team-high
+  name: single-job-7
+  namespace: high-ns
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        kai.scheduler/queue: team-high
+    spec:
+      containers:
+      - command:
+        - sh
+        - -c
+        - echo start single-job-7; sleep 5; echo done single-job-7
+        image: busybox
+        name: worker
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 100Mi
+      priorityClassName: poc-high
+      restartPolicy: Never
+      schedulerName: kai-scheduler

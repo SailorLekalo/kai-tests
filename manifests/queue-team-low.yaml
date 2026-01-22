@@ -1,0 +1,20 @@
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: team-low
+spec:
+  parentQueue: department
+  priority: 10
+  resources:
+    cpu:
+      limit: 4000
+      overQuotaWeight: 0
+      quota: 1000
+    gpu:
+      limit: -1
+      overQuotaWeight: 0
+      quota: 0
+    memory:
+      limit: -1
+      overQuotaWeight: 0
+      quota: -1

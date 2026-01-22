@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kai-low-gang
+  namespace: low-ns
+  labels:
+    kai.scheduler/queue: team-low
+spec:
+  parallelism: 2          # количество pod’ов в gang
+  completions: 2
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        kai.scheduler/queue: team-low
+    spec:
+      schedulerName: kai-scheduler
+      priorityClassName: poc-low
+      containers:
+      - name: worker
+        image: busybox
+        command: ["sh", "-c", "echo start gang; sleep 30; echo done gang"]
+        resources:
+          requests:
+            cpu: "7"
+            memory: "200Mi"
+      restartPolicy: Never

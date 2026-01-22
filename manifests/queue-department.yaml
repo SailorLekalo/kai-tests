@@ -1,0 +1,19 @@
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: department
+spec:
+  priority: 100
+  resources:
+    cpu:
+      limit: 4000
+      overQuotaWeight: 1
+      quota: 4000
+    gpu:
+      limit: -1
+      overQuotaWeight: 1
+      quota: -1
+    memory:
+      limit: -1
+      overQuotaWeight: 1
+      quota: -1

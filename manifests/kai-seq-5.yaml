@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  labels:
+    kai.scheduler/queue: team-high
+  name: kai-seq-5
+  namespace: high-ns
+spec:
+  backoffLimit: 0
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      labels:
+        kai.scheduler/queue: team-high
+    spec:
+      containers:
+      - command:
+        - sh
+        - -c
+        - echo start kai-seq-5; sleep 4; echo done kai-seq-5
+        image: busybox
+        name: worker
+        resources:
+          requests:
+            cpu: 1000m
+            memory: 100Mi
+      priorityClassName: poc-high
+      restartPolicy: Never
+      schedulerName: kai-scheduler

@@ -1,0 +1,8 @@
+apiVersion: scheduling.k8s.io/v1
+description: Test priority poc-low value 50
+globalDefault: false
+kind: PriorityClass
+metadata:
+  name: poc-low
+preemptionPolicy: PreemptLowerPriority
+value: 50

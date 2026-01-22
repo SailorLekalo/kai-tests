@@ -1,0 +1,17 @@
+apiVersion: scheduling.run.ai/v2
+kind: Queue
+metadata:
+  name: gpu-elastic
+spec:
+  priority: 50
+  resources:
+    gpu:
+      quota: 2          # гарантировано 2 GPU
+      limit: 4          # жёсткий потолок
+      overQuotaWeight: 0
+    cpu:
+      quota: -1
+      limit: -1
+    memory:
+      quota: -1
+      limit: -1

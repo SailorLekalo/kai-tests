@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  labels:
+    kai.scheduler/queue: team-low
+  name: kai-low-long
+  namespace: high-ns
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        kai.scheduler/queue: team-low
+    spec:
+      containers:
+      - command:
+        - sh
+        - -c
+        - echo start kai-low-long; sleep 120; echo done kai-low-long
+        image: busybox
+        name: worker
+        resources:
+          requests:
+            cpu: 2000m
+            memory: 200Mi
+      priorityClassName: poc-low
+      restartPolicy: Never
+      schedulerName: kai-scheduler

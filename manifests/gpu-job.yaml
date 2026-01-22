@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: gpu-job
+spec:
+  parallelism: 10   # Запустить 3 пода одновременно (если есть ресурсы)
+  completions: 10   # Все поды должны завершиться
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: gpu-container
+        image: nvidia/cuda:12.2.0-runtime-ubuntu22.04
+        command: [ "bash", "-c" ]
+        args:
+          - |
+            echo "START $(hostname)"
+            nvidia-smi
+            sleep 6;
+        resources:
+          requests:
+            memory: "25Gi"
+            cpu: "4"
+          limits:
+            memory: "25Gi"
+            cpu: "4"

@@ -1,0 +1,19 @@
+apiVersion: run.ai/v1
+kind: RunaiJob
+metadata:
+  name: gpu-blocker
+  namespace: gpu-ns
+spec:
+  queue: gpu-elastic
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: blocker
+        image: nvidia/cuda:12.2.0-runtime-ubuntu22.04
+        command: ["bash", "-c", "sleep 600"]
+        resources:
+          requests:
+            nvidia.com/gpu: 2
+          limits:
+            nvidia.com/gpu: 2
